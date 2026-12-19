@@ -1,0 +1,11 @@
+# SQS local para desenvolvimento e testes de integração (ElasticMQ, compatível com a API do SQS).
+# Subir:  docker compose up -d
+# Testar: npm run test:sqs
+services:
+  sqs:
+    image: softwaremill/elasticmq-native:latest
+    ports:
+      - '9324:9324' # API SQS
+      - '9325:9325' # Painel web: http://localhost:9325
+    volumes:
+      - ./elasticmq.conf:/opt/elasticmq.conf:ro
